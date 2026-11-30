@@ -50,7 +50,17 @@ function AuthPage() {
         try {
             const apiRes = await api.post(forgetDetails.step == 1 ? "/forget-password" : "/change-password", forgetDetails)
             console.log("apiRes", apiRes)
-            setForgetDetails((prev) => ({ ...prev, step: prev.step + 1 }))
+            if (forgetDetails.step == 2) {
+                setForgetDetails({
+                    email: "",
+                    otp: "",
+                    password: "",
+                    step: 1
+                })
+                setMode('login')
+            } else {
+                setForgetDetails((prev) => ({ ...prev, step: prev.step + 1 }))
+            }
         } catch (error) {
             console.log("err", error)
         }

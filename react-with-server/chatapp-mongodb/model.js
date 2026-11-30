@@ -24,7 +24,7 @@ export const messageModel = mongoose.model('Messages', messageSchema);
 
 const otpSchema = new mongoose.Schema({
     email: { type: String, required: true },
-    opt: { type: String, required: true },
+    otp: { type: String, required: true },
     isUsed: { type: Boolean, required: true, default: false },
     createdOn: { type: Date, default: Date.now }
 });

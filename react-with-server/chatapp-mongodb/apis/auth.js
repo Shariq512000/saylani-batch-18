@@ -84,23 +84,23 @@ router.post('/forget-password', async (req, res) => {
         return res.status(400).send({ message: "Email Field is Required" });
     }
     try {
-        const user = await userModel.findOne({ email })
+        const user = await userModel.findOne({ email }) // null
         if (!user) {
             return res.status(404).send({ message: "User Not Found With This Email" });
         }
 
         const nanoid = customAlphabet('1234567890', 5)
 
-        const otp = nanoid();
+        const otp = nanoid(); // One Time Password
 
         // const salt = await bcrypt.genSalt(12);
         const otpHash = await bcrypt.hash(otp, 10);
 
-        // await opt.bcryt
+        // await otp.bcryt
 
         await otpModel.create({
             email,
-            opt: otpHash
+            otp: otpHash
         });
 
         const html = `<!DOCTYPE html>
@@ -292,20 +292,19 @@ router.post("/change-password", async (req, res) => {
         if (!otpRecord || otpRecord?.isUsed == true) {
             return res.status(401).send({ message: "OTP Record Not Found, Generate New OTP" })
         }
-        const now = moment()
+        const now = moment() // new Date("12-01-2026")
         const otpCreatedTime = moment(otpRecord.createdOn)
-        const diffInTime = now.diff(otpCreatedTime, "seconds")
+        const diffInTime = now.diff(otpCreatedTime, "seconds") // 700
 
         if (diffInTime > 600) {
+            otpRecord.updateOne({ isUsed: true });
             return res.status(401).send({ message: "OTP Expired, Generate New OTP" })
         }
-
-        const isValidOTP = await bcrypt.compare(otpRecord.otp, otp)
+        const isValidOTP = await bcrypt.compare(otp, otpRecord.otp) // false
 
         if (!isValidOTP) {
             return res.status(400).send({ message: "Invalid OTP" });
         }
-
         const hash = await bcrypt.hash(password, 12);
 
         await userModel.findOneAndUpdate({ email }, { password: hash });
@@ -314,7 +313,7 @@ router.post("/change-password", async (req, res) => {
 
         // res.send({ generatedOtp })
     } catch (error) {
-
+        res.status(500).send({ message: "Internal Server Error" })
     }
 })
 
