@@ -278,7 +278,7 @@ app.post("/create-checkout-session", async (req, res) => {
 });
 
 const __dirname = path.resolve();
-const __frontend = path.join(__dirname, './web/build')
+const __frontend = path.join(__dirname, './build')
 app.use('/', express.static(__frontend))
 app.use("/*splat", express.static(__frontend))
 
