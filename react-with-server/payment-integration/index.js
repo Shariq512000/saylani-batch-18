@@ -200,9 +200,9 @@ const stripe = new Stripe(
 
 app.use(cors({ origin: ["http://localhost:3000", "*"] }))
 
-app.get("/", (req, res) => {
-    res.send("Hello World!")
-})
+// app.get("/", (req, res) => {
+//     res.send("Hello World!")
+// })
 
 
 app.post("/create-checkout-session", async (req, res) => {
