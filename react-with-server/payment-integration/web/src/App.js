@@ -1,22 +1,16 @@
-import logo from './logo.svg';
 import './App.css';
-import axios from "axios";
+import { Route, Routes } from 'react-router';
+import Order from './Order';
+import Success from './Success';
+import Cancel from './Cancel';
 
 function App() {
-  const paymentNow = async () => {
-    try {
-      const apiRes = await axios.post("http://localhost:5000/create-checkout-session")
-
-      window.location.href = apiRes.data.url
-
-    } catch (error) {
-      console.log("Err", error)
-    }
-  }
   return (
-    <div className="App">
-      <button onClick={paymentNow}>Order Now</button>
-    </div>
+    <Routes>
+      <Route path='/' element={<Order />} />
+      <Route path='/success' element={<Success />} />
+      <Route path='/cancel' element={<Cancel />} />
+    </Routes>
   );
 }
 
