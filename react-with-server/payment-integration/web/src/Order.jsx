@@ -4,9 +4,7 @@ import React from "react";
 const Order = () => {
   const paymentNow = async () => {
     try {
-      const apiRes = await axios.post(
-        "http://localhost:5000/create-checkout-session",
-      );
+      const apiRes = await axios.post("/create-checkout-session");
 
       window.location.href = apiRes.data.url;
     } catch (error) {
