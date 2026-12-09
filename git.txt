@@ -1,0 +1,40 @@
+Config Your Git
+    git config --global user.name "Your Name"
+    git config --global user.email "you@example.com"
+
+Copy a remote repo (e.g, github repository) in your local device
+    git clone "repository url"
+
+agar file mai kuch changes ki hai ya new file banaya hai
+    pehle usko "git add" krna prega uske baad "git commit" krna prega 
+    remote repo mai dubara code push krne k liye "git push chalana hoga"
+
+rename branch:
+    git branch -M main
+
+checking all commit:
+    git log
+
+create new branch:
+    git checkout -b "branch name"
+
+check all branches:
+    git branch
+
+switch branch:
+    git checkout "branch name"
+
+checking difference between branches:
+    git diff "branch name" compair branch yiu enter with your current branch
+
+agar staged waale se wapsi changes pe laana hai to:
+    git reset <file name> agar saare ko back krna hai to sirf git reset
+
+agar 1 commit piche jana hai to:
+    git reset HEAD~1
+
+agar kisi specific commit pe wapsi jana hai to:
+    git reset <us commit ka hash>
+
+agar commit k sath sath code bhi back krna hai to:
+    reset k baad --hard ka flag lagana hai
