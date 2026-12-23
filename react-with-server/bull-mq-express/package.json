@@ -1,0 +1,22 @@
+{
+  "name": "bull-mq-express",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "worker": "node worker.js",
+    "dev:worker": "node --watch worker.js"
+  },
+  "dependencies": {
+    "bullmq": "^6.9.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "ioredis": "^6.2.0"
+  }
+}
